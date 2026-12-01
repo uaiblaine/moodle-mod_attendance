@@ -18,6 +18,7 @@ namespace mod_attendance\output;
 
 use core\output\html_writer;
 use core_table\output\html_table_cell;
+
 /**
  * class Template method for generating user's session's cells in html
  *

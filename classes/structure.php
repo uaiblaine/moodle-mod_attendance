@@ -21,6 +21,7 @@
  * @copyright  2016 Dan Marsden http://danmarsden.com
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG; // This class is included inside existing functions.
@@ -796,7 +797,8 @@ class mod_attendance_structure {
             // Look at Remarks field because the user options may not be passed if empty.
             if (substr($key, 0, 7) == 'remarks') {
                 $sid = substr($key, 7);
-                if (!(is_numeric($sid))) { // Sanity check on $sid.
+                // Sanity check on $sid.
+                if (!(is_numeric($sid))) {
                     throw new moodle_exception('nonnumericid', 'attendance');
                 }
                 $sesslog[$sid] = new stdClass();

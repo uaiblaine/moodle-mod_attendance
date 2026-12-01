@@ -21,6 +21,7 @@
  * @copyright  2013 Davo Smith, Synergy Learning
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace mod_attendance\form;
 
 /**

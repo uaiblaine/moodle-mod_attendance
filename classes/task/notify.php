@@ -23,6 +23,7 @@
  */
 
 namespace mod_attendance\task;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot . '/mod/attendance/lib.php');

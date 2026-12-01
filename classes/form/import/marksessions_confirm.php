@@ -20,6 +20,7 @@
  * @package   mod_attendance
  * @copyright 2020 Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later */
+
 namespace mod_attendance\form\import;
 
 defined('MOODLE_INTERNAL') || die('Direct access to this script is forbidden.');

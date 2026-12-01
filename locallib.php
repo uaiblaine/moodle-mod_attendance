@@ -836,7 +836,8 @@ function attendance_construct_sessions_data_for_add($formdata, mod_attendance_st
     }
 
     $calendarevent = 0;
-    if (isset($formdata->calendarevent)) { // Calendar event should be created.
+    // Calendar event should be created.
+    if (isset($formdata->calendarevent)) {
         $calendarevent = 1;
     }
 
@@ -852,7 +853,8 @@ function attendance_construct_sessions_data_for_add($formdata, mod_attendance_st
         // Getting first day of week.
         $sdate = $startdate;
         $dinfo = usergetdate($sdate);
-        if ($CFG->calendar_startwday === '0') { // Week start from sunday.
+        // Week start from sunday.
+        if ($CFG->calendar_startwday === '0') {
             $startweek = $startdate - $dinfo['wday'] * DAYSECS; // Call new variable.
         } else {
             $wday = $dinfo['wday'] === 0 ? 7 : $dinfo['wday'];
@@ -900,7 +902,8 @@ function attendance_construct_sessions_data_for_add($formdata, mod_attendance_st
                         $sess->preventsharediptime = $formdata->preventsharediptime;
                     }
 
-                    if (isset($formdata->studentscanmark)) { // Students will be able to mark their own attendance.
+                    // Students will be able to mark their own attendance.
+                    if (isset($formdata->studentscanmark)) {
                         $sess->studentscanmark = 1;
                         if (isset($formdata->allowupdatestatus)) {
                             $sess->allowupdatestatus = $formdata->allowupdatestatus;
@@ -1385,7 +1388,8 @@ function attendance_strftimehm($time) {
         }
         // Some locales and O/S don't respect correct intended case of %p vs %P
         // This can cause problems with behat which expects AM vs am.
-        if (strpos($format, '%p')) { // Should be upper case according to PHP spec.
+        // Should be upper case according to PHP spec.
+        if (strpos($format, '%p')) {
             $userdate = str_replace('am', 'AM', $userdate);
             $userdate = str_replace('pm', 'PM', $userdate);
         }
