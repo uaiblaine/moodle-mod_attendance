@@ -1492,7 +1492,8 @@ class renderer extends plugin_renderer_base {
                     }
                     $cell->colspan = 3;
                     $row->cells[] = $cell;
-                } else { // Student cannot mark their own attendace.
+                } else {
+                    // Student cannot mark their own attendace.
                     $row->cells[] = '?';
                     $row->cells[] = '? / ' . format_float($statussetmaxpoints[$sess->statusset], 1, true, true);
                     $row->cells[] = '';
@@ -2139,7 +2140,8 @@ class renderer extends plugin_renderer_base {
                             }
                             $cell->colspan = 3;
                             $row->cells[] = $cell;
-                        } else { // Student cannot mark their own attendace.
+                        } else {
+                            // Student cannot mark their own attendace.
                             $row->cells[] = '?';
                             $row->cells[] = '? / ' . format_float($statussetmaxpoints[$sess->statusset], 1, true, true);
                             $row->cells[] = '';
@@ -2244,7 +2246,8 @@ class renderer extends plugin_renderer_base {
             $table->data[] = $row;
         }
 
-        if ($bulkmessagecapability) { // Require that the user can bulk message users.
+        // Require that the user can bulk message users.
+        if ($bulkmessagecapability) {
             // Display check boxes that will allow the user to send a message to the students that have been checked.
             $output = html_writer::empty_tag('input', ['name' => 'sesskey', 'type' => 'hidden', 'value' => sesskey()]);
             $output .= html_writer::empty_tag('input', ['name' => 'id', 'type' => 'hidden', 'value' => $COURSE->id]);

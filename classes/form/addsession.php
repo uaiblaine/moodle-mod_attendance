@@ -21,6 +21,7 @@
  * @copyright  2011 Artem Andreev <andreev.artem@gmail.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace mod_attendance\form;
 
 use moodleform;
@@ -185,7 +186,8 @@ class addsession extends moodleform {
         $mform->addHelpButton('addmultiply', 'createmultiplesessions', 'attendance');
 
         $sdays = [];
-        if ($CFG->calendar_startwday === '0') { // Week start from sunday.
+        // Week start from sunday.
+        if ($CFG->calendar_startwday === '0') {
             $sdays[] =& $mform->createElement('checkbox', 'Sun', '', get_string('sunday', 'calendar'));
         }
         $sdays[] =& $mform->createElement('checkbox', 'Mon', '', get_string('monday', 'calendar'));
@@ -194,7 +196,8 @@ class addsession extends moodleform {
         $sdays[] =& $mform->createElement('checkbox', 'Thu', '', get_string('thursday', 'calendar'));
         $sdays[] =& $mform->createElement('checkbox', 'Fri', '', get_string('friday', 'calendar'));
         $sdays[] =& $mform->createElement('checkbox', 'Sat', '', get_string('saturday', 'calendar'));
-        if ($CFG->calendar_startwday !== '0') { // Week start from sunday.
+        // Week start from sunday.
+        if ($CFG->calendar_startwday !== '0') {
             $sdays[] =& $mform->createElement('checkbox', 'Sun', '', get_string('sunday', 'calendar'));
         }
         $mform->addGroup($sdays, 'sdays', get_string('repeaton', 'attendance'), ['&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'], true);

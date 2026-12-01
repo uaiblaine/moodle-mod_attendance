@@ -350,7 +350,8 @@ function attendance_grade_item_update($attendance, $grades = null) {
 
     require_once('locallib.php');
 
-    if (!function_exists('grade_update')) { // Workaround for buggy PHP versions.
+    // Workaround for buggy PHP versions.
+    if (!function_exists('grade_update')) {
         require_once($CFG->libdir . '/gradelib.php');
     }
 
@@ -492,7 +493,7 @@ function attendance_print_settings_tabs($selected = 'settings') {
     $tabs = [];
     $tabs[] = new tabobject(
         'settings',
-        "{$CFG->wwwroot}/{$CFG->admin}/settings.php?section=modsettingattendance",
+        "{$CFG->wwwroot}/admin/settings.php?section=modsettingattendance",
         get_string('settings', 'attendance'),
         get_string('settings'),
         false

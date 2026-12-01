@@ -193,11 +193,13 @@ class user_data implements renderable {
             if (substr($key, 0, 7) == 'remarks') {
                 $parts = explode('sess', substr($key, 7));
                 $stid = $parts[0];
-                if (!(is_numeric($stid))) { // Sanity check on $stid.
+                // Sanity check on $stid.
+                if (!(is_numeric($stid))) {
                     throw new moodle_exception('nonnumericid', 'attendance');
                 }
                 $sessid = $parts[1];
-                if (!(is_numeric($sessid))) { // Sanity check on $sessid.
+                // Sanity check on $sessid.
+                if (!(is_numeric($sessid))) {
                     throw new moodle_exception('nonnumericid', 'attendance');
                 }
                 $dbsession = $this->sessionslog[$sessid];

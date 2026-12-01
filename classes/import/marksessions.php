@@ -24,7 +24,6 @@
 
 namespace mod_attendance\import;
 
-
 use csv_import_reader;
 use mod_attendance_notifyqueue;
 use mod_attendance_structure;

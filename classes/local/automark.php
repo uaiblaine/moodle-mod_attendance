@@ -25,6 +25,7 @@
 namespace mod_attendance\local;
 
 use stdClass;
+
 /**
  * Url helpers
  *

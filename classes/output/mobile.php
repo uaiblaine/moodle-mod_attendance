@@ -110,7 +110,8 @@ class mobile {
         if ($isteacher && $canseegroupsession) {
             $keys = array_keys($args);
             $userkeys = preg_grep("/status\d+/", $keys);
-            if (!empty($userkeys)) { // If this is a post from the teacher form.
+            // If this is a post from the teacher form.
+            if (!empty($userkeys)) {
                 // Build data to pass to take_from_form_data.
                 $formdata = new \stdClass();
                 foreach ($userkeys as $uk) {

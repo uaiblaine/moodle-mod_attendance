@@ -321,7 +321,8 @@ function xmldb_attendance_upgrade($oldversion = 0) {
     if ($oldversion < 2017060900) {
         // Automark values changed.
         $default = get_config('attendance', 'automark_default');
-        if (!empty($default)) { // Change default if set.
+        // Change default if set.
+        if (!empty($default)) {
             set_config('automark_default', 2, 'attendance');
         }
         // Update any sessions set to use automark = 1.
